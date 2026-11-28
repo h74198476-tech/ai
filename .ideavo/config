@@ -3,10 +3,6 @@
   "templateName": "custom",
   "projectDependencies": [
     {
-      "name": "Extract Archive",
-      "command": "unzip -oq \"ai asssistant use.zip\" -d ."
-    },
-    {
       "name": "Normalize Line Endings",
       "command": "find \"ai asssistant use\" -type f \\( -name '*.md' -o -name '*.sh' -o -name '*.yaml' -o -name 'VERSION' \\) -print0 | xargs -0 sed -i 's/\\r$//' && chmod +x \"ai asssistant use\"/scripts/*.sh"
     }
