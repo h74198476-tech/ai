@@ -14,7 +14,7 @@
   "codeChecks": [
     {
       "name": "Validate Kit",
-      "command": "bash \"ai asssistant use/scripts/validate-all.sh\""
+      "command": "bash -c 'cd \"ai asssistant use\" && bash scripts/validate-all.sh'"
     }
   ],
   "buildSteps": [],
