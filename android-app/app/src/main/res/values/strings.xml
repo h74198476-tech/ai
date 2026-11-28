@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tap Counter</string>
+    <string name="tap">TAP</string>
+    <string name="reset">Reset</string>
+    <string name="hint">Tap the button to count</string>
+</resources>
