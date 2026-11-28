@@ -1,62 +1,83 @@
 package com.example.tapcounter;
 
 import android.app.Activity;
-import android.content.Context;
-import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.view.HapticFeedbackConstants;
 import android.view.View;
-import android.widget.Button;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import android.widget.TextView;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class MainActivity extends Activity {
 
-    private static final String PREFS = "tapcounter";
-    private static final String KEY_COUNT = "count";
-
-    private TextView countView;
-    private int count = 0;
-    private SharedPreferences prefs;
+    private final List<Screen> screens = new ArrayList<>();
+    private final List<TextView> navItems = new ArrayList<>();
+    private FrameLayout container;
+    private int current = -1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        countView = findViewById(R.id.count);
-        Button tapButton = findViewById(R.id.tapButton);
-        Button resetButton = findViewById(R.id.resetButton);
+        container = findViewById(R.id.container);
+        navItems.add(findViewById(R.id.nav_counter));
+        navItems.add(findViewById(R.id.nav_stopwatch));
+        navItems.add(findViewById(R.id.nav_notes));
 
-        prefs = getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-        count = prefs.getInt(KEY_COUNT, 0);
-        renderCount();
+        screens.add(new CounterScreen(this, container));
+        screens.add(new StopwatchScreen(this, container));
+        screens.add(new NotesScreen(this, container));
 
-        tapButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                count++;
-                renderCount();
-                save();
-                v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
-            }
-        });
+        for (int i = 0; i < navItems.size(); i++) {
+            final int index = i;
+            navItems.get(i).setOnClickListener(v -> select(index));
+        }
 
-        resetButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                count = 0;
-                renderCount();
-                save();
-                v.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
-            }
-        });
+        select(0);
     }
 
-    private void renderCount() {
-        countView.setText(String.valueOf(count));
+    private void select(int index) {
+        if (index == current) {
+            return;
+        }
+        container.removeAllViews();
+        if (current >= 0) {
+            screens.get(current).onHide();
+        }
+        Screen screen = screens.get(index);
+        View view = screen.getView();
+        if (view.getParent() instanceof ViewGroup) {
+            ((ViewGroup) view.getParent()).removeView(view);
+        }
+        container.addView(view, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        screen.onShow();
+        current = index;
+
+        for (int i = 0; i < navItems.size(); i++) {
+            TextView item = navItems.get(i);
+            boolean active = i == index;
+            item.setTextColor(getResources().getColor(active ? R.color.accent : R.color.text_muted));
+            item.setTypeface(null, active ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
+        }
     }
 
-    private void save() {
-        prefs.edit().putInt(KEY_COUNT, count).apply();
+    @Override
+    protected void onPause() {
+        super.onPause();
+        if (current >= 0) {
+            screens.get(current).onHide();
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (current >= 0) {
+            screens.get(current).onShow();
+        }
     }
 }

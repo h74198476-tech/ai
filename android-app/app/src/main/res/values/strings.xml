@@ -1,7 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Tap Counter</string>
-    <string name="tap">TAP</string>
+    <string name="app_name">Tap Kit</string>
+
+    <string name="nav_counter">Counter</string>
+    <string name="nav_stopwatch">Stopwatch</string>
+    <string name="nav_notes">Notes</string>
+
+    <string name="counter_hint">Tap to count · long-press reset</string>
+    <string name="minus_one">−1</string>
+    <string name="plus_one">+1</string>
+    <string name="plus_five">+5</string>
     <string name="reset">Reset</string>
-    <string name="hint">Tap the button to count</string>
+
+    <string name="start">Start</string>
+    <string name="pause">Pause</string>
+
+    <string name="notes_hint">Write a note…</string>
+    <string name="add">Add</string>
+    <string name="notes_empty">No notes yet</string>
 </resources>
